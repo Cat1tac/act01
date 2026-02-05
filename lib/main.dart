@@ -3,6 +3,7 @@ void main() {
   runApp(MyApp());
 }
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -72,56 +73,96 @@ class __TabsNonScrollableDemoState extends State<_TabsNonScrollableDemo>
       body: TabBarView(
         controller: _tabController,
         children: [
-        // hint for the to do task:Considering creating the different for different tabs
-          for(final tab in tabs)
+          Center(
+            child: Card(
+              color: const Color.fromARGB(255, 176, 182, 194),
+              child: SizedBox(
+                width: 500,
+                height: 500,
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Icon(Icons.arrow_circle_down, size: 50, color: Colors.red),
+                      Icon(Icons.arrow_circle_left, size: 50, color: Colors.orange),
+                      Icon(Icons.arrow_circle_up, size: 50, color: Colors.yellow),
+                      Icon(Icons.arrow_circle_right, size: 50, color: Colors.green),
+                      Icon(Icons.circle_outlined, size: 50, color: Colors.blue),
+                      Icon(Icons.circle, size: 50, color: Colors.indigo),
+                      Icon(Icons.alarm, size: 50, color: Colors.purple),
+                    ]
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Center(
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(0)
+                ),
+              ),
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: const Text("Alert Dialog Box"),
+                    content: const Text("I told you not to click me..."),
+                    actions: <Widget>[
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(ctx).pop();
+                        },
+                        child: const Text("okay"),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              child: const Text("You should NOT click on me",),
+            ),
+          ),
+          Center(
+            child: Column(
+              spacing: 10.0,
+              children: [
+                Image.network(
+                  'https://images.immediate.co.uk/production/volatile/sites/3/2023/03/goku-dragon-ball-guru-824x490-11b2006-e1697471244240.jpg?quality=90&webp=true&resize=600,400',
+                  width: 600,
+                  height: 300,
+                ),
+                SizedBox(
+                  width: 400,
+                  child: TextField(
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.all(10),
+                      hintText: "How does this image make you feel?",
+                      border:OutlineInputBorder(
+                        borderSide: BorderSide(
+                          color:Colors.black,
+                        )
+                      )
+                    ),
+                  )
+                )
+              ],
+            ),
+          ),
           ListView.builder(
-            itemCount: tabs.length,
-            itemBuilder: (BuildContext context, int index) {
-              if (tabs.indexOf(tab) == 0){
-                return Center(
-                  child: Card(
-                    color: Colors.blueAccent,
-                    child: SizedBox(
-                      width: 500,
-                      height: 500,
-                      child: Center(
-                        child: Text(tab),
-                      ),
-                    ),
-                  ),
-                );
-              } else if (tabs.indexOf(tab) == 1){
-                return Center(
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(0)
-                      ),
-                    ),
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (ctx) => AlertDialog(
-                          title: const Text("Alert Dialog Box"),
-                          content: const Text("I told you not to click me..."),
-                          actions: <Widget>[
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(ctx).pop();
-                              },
-                              child: const Text("okay"),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                    child: const Text("You should NOT click on me",),
-                  ),
-                );
-              }
-            }
-          ),    
+            shrinkWrap: true,
+            itemCount: 4,
+            itemBuilder: (context, index) {
+              return ListTile(
+                leading: Icon(Icons.add_circle_sharp, color: Colors.indigo),
+                title: Text('Rectangle ${index + 1}'),
+                subtitle: Text('Description for item ${index + 1}'),
+                trailing: Icon(Icons.arrow_forward_ios),
+                hoverColor: Colors.orangeAccent,
+              );
+            },
+          ),
         ],
       ),
       bottomNavigationBar: BottomAppBar(
